@@ -1,0 +1,11 @@
+.DS_Store
+temporary screenshots/
+
+# raw/source assets not used by the site (kept locally for reference)
+ChatGPT Image*.png
+Copie de Iconique full Logo.jpg
+WhatsApp Image*.jpeg
+carte visite 2.jpg
+vecteezy_*.png
+Brand_assets/*.pdf
+Brand_assets/Brand guidelines.jpeg

@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Iconique — Digital Marketing, Curated</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,400;1,9..144,500&family=Jost:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#F5F0E3;
+    --cream-deep:#EAE0C9;
+    --paper:#FBF8F0;
+    --ink:#1C1A16;
+    --gold:#CFA526;
+    --gold-light:#E8BC52;
+    --gold-pale:#F2D998;
+    --green:#1F3A2C;
+    --green-deep:#142019;
+    --green-light:#345341;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Jost',sans-serif;
+    background:var(--cream);
+    color:var(--ink);
+    overflow-x:hidden;
+  }
+  .font-display{font-family:'Fraunces','Georgia',serif;}
+
+  /* grain overlay */
+  body::after{
+    content:"";
+    position:fixed; inset:0;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity:.05;
+    mix-blend-mode:multiply;
+    pointer-events:none;
+    z-index:999;
+  }
+
+  /* selection */
+  ::selection{ background:var(--gold); color:var(--ink); }
+
+  /* nav */
+  #nav{ transition: background-color .4s ease, box-shadow .4s ease, padding .4s ease; }
+  #nav.scrolled{
+    background-color: rgba(245,240,227,.85);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 1px 0 rgba(28,26,22,.08), 0 12px 30px -20px rgba(28,26,22,.35);
+  }
+
+  /* nav link underline */
+  .nav-link{ position:relative; }
+  .nav-link::after{
+    content:""; position:absolute; left:0; bottom:-6px; height:1px; width:0%;
+    background:var(--gold); transition: width .35s cubic-bezier(.22,1,.36,1);
+  }
+  .nav-link:hover::after{ width:100%; }
+
+  /* buttons */
+  .btn-primary{
+    background:var(--ink); color:var(--cream);
+    box-shadow: 0 1px 0 rgba(255,255,255,.08) inset, 0 10px 30px -12px rgba(28,26,22,.6);
+    transition: transform .35s cubic-bezier(.22,1,.36,1), box-shadow .35s cubic-bezier(.22,1,.36,1), background-color .35s ease;
+  }
+  .btn-primary:hover{
+    background:var(--green-deep);
+    transform: translateY(-2px);
+    box-shadow: 0 14px 34px -14px rgba(20,32,25,.65), 0 2px 0 rgba(255,255,255,.08) inset;
+  }
+  .btn-primary:active{ transform: translateY(0px) scale(.98); }
+  .btn-primary:focus-visible{ outline:2px solid var(--gold); outline-offset:3px; }
+
+  .btn-gold{
+    background:var(--gold); color:var(--ink);
+    box-shadow: 0 10px 30px -14px rgba(200,150,30,.65);
+    transition: transform .35s cubic-bezier(.22,1,.36,1), box-shadow .35s cubic-bezier(.22,1,.36,1), background-color .35s ease;
+  }
+  .btn-gold:hover{
+    background:var(--gold-light);
+    transform: translateY(-2px);
+    box-shadow: 0 16px 38px -14px rgba(232,188,82,.75);
+  }
+  .btn-gold:active{ transform: translateY(0px) scale(.98); }
+  .btn-gold:focus-visible{ outline:2px solid var(--green); outline-offset:3px; }
+
+  .btn-outline{
+    border:1px solid rgba(28,26,22,.25); color:var(--ink);
+    transition: border-color .35s ease, background-color .35s ease, transform .35s cubic-bezier(.22,1,.36,1);
+  }
+  .btn-outline:hover{ border-color: var(--ink); background: rgba(28,26,22,.04); transform: translateY(-2px); }
+  .btn-outline:active{ transform: translateY(0px) scale(.98); }
+  .btn-outline:focus-visible{ outline:2px solid var(--gold); outline-offset:3px; }
+
+  .btn-outline-cream{
+    border:1px solid rgba(245,240,227,.35); color:var(--cream);
+    transition: border-color .35s ease, background-color .35s ease, transform .35s cubic-bezier(.22,1,.36,1);
+  }
+  .btn-outline-cream:hover{ border-color: var(--gold-light); background: rgba(245,240,227,.06); transform: translateY(-2px); }
+  .btn-outline-cream:active{ transform: translateY(0px) scale(.98); }
+
+  /* sparkle */
+  .sparkle{ display:inline-block; color:var(--gold); }
+
+  /* reveal animation */
+  .reveal{ opacity:0; transform: translateY(28px); transition: opacity .9s cubic-bezier(.22,1,.36,1), transform .9s cubic-bezier(.22,1,.36,1); }
+  .reveal.in{ opacity:1; transform: translateY(0); }
+
+  /* card lift */
+  .lift{ transition: transform .45s cubic-bezier(.22,1,.36,1), box-shadow .45s cubic-bezier(.22,1,.36,1); }
+  .lift:hover{ transform: translateY(-6px); }
+
+  .shadow-card{ box-shadow: 0 2px 4px rgba(28,26,22,.04), 0 24px 48px -28px rgba(28,26,22,.28); }
+  .shadow-card-hover:hover{ box-shadow: 0 4px 10px rgba(28,26,22,.06), 0 32px 60px -24px rgba(28,26,22,.34); }
+  .shadow-gold{ box-shadow: 0 24px 60px -28px rgba(200,150,30,.55); }
+
+  /* emblem drop shadow (for transparent-bg logo marks) */
+  .emblem-shadow{ filter: drop-shadow(0 2px 4px rgba(28,26,22,.10)) drop-shadow(0 18px 30px rgba(28,26,22,.22)); }
+  .emblem-shadow-cream{ filter: drop-shadow(0 2px 4px rgba(0,0,0,.18)) drop-shadow(0 18px 34px rgba(0,0,0,.35)); }
+
+  /* marquee */
+  .marquee-track{
+    display:flex; white-space:nowrap;
+    animation: marquee 32s linear infinite;
+  }
+  .marquee-track:hover{ animation-play-state: paused; }
+  @keyframes marquee{ from{ transform: translateX(0); } to{ transform: translateX(-50%); } }
+
+  /* testimonial marquee */
+  .testimonial-marquee{ display:flex; animation: marquee 55s linear infinite; }
+  .testimonial-marquee:hover{ animation-play-state: paused; }
+  .marquee-fade{
+    -webkit-mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+    mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+  }
+  @media (prefers-reduced-motion: reduce){
+    .marquee-track, .testimonial-marquee{ animation: none; }
+  }
+
+  /* sunburst */
+  .sunburst{
+    background: repeating-conic-gradient(from 0deg, rgba(200,150,30,.55) 0deg 2.2deg, transparent 2.2deg 14deg);
+    border-radius:50%;
+    mask: radial-gradient(circle, transparent 30%, black 31%, black 72%, transparent 73%);
+    -webkit-mask: radial-gradient(circle, transparent 30%, black 31%, black 72%, transparent 73%);
+  }
+  .sunburst-light{
+    background: repeating-conic-gradient(from 0deg, rgba(245,240,227,.5) 0deg 2.2deg, transparent 2.2deg 14deg);
+    border-radius:50%;
+    mask: radial-gradient(circle, transparent 28%, black 29%, black 74%, transparent 75%);
+    -webkit-mask: radial-gradient(circle, transparent 28%, black 29%, black 74%, transparent 75%);
+  }
+  .spin-slow{ animation: spin 60s linear infinite; }
+  @keyframes spin{ to{ transform: rotate(360deg); } }
+
+  /* image treatment */
+  .img-treat{ position:relative; overflow:hidden; }
+  .img-treat img{ display:block; width:100%; height:100%; object-fit:cover; transition: transform .8s cubic-bezier(.22,1,.36,1); }
+  .img-treat:hover img{ transform: scale(1.045); }
+  .img-treat::after{
+    content:""; position:absolute; inset:0;
+    background: linear-gradient(to top, rgba(20,32,25,.55), rgba(20,32,25,0) 55%);
+    mix-blend-mode: multiply;
+  }
+  .img-treat::before{
+    content:""; position:absolute; inset:0; z-index:2;
+    background: linear-gradient(135deg, rgba(200,150,30,.18), transparent 60%);
+    mix-blend-mode: color;
+  }
+
+  /* number outline */
+  .num-outline{
+    font-family:'Fraunces',serif; font-weight:700; font-size: clamp(3.5rem,8vw,6rem);
+    -webkit-text-stroke: 1.5px rgba(28,26,22,.18); color:transparent; line-height:1;
+  }
+  .num-outline-light{
+    font-family:'Fraunces',serif; font-weight:700; font-size: clamp(3.5rem,8vw,6rem);
+    -webkit-text-stroke: 1.5px rgba(245,240,227,.25); color:transparent; line-height:1;
+  }
+
+  /* mobile menu */
+  #mobile-menu{ transition: max-height .5s cubic-bezier(.22,1,.36,1), opacity .4s ease; }
+
+  /* dot row */
+  .dot{ width:12px; height:12px; border-radius:50%; display:inline-block; }
+
+  /* language toggle */
+  .lang-toggle{
+    display:inline-flex; align-items:center; border:1px solid rgba(28,26,22,.15); border-radius:999px; padding:3px; gap:2px;
+  }
+  .lang-toggle button{
+    font-family:'Jost',sans-serif; font-size:0.68rem; letter-spacing:.18em; text-transform:uppercase; font-weight:600;
+    padding:6px 13px; border-radius:999px; color:rgba(28,26,22,.45); background:transparent; border:none; cursor:pointer;
+    transition: color .35s ease, background-color .35s cubic-bezier(.22,1,.36,1);
+  }
+  .lang-toggle button.active{ background:var(--ink); color:var(--cream); }
+  .lang-toggle button:hover:not(.active){ color:var(--ink); }
+  .lang-toggle button:focus-visible{ outline:2px solid var(--gold); outline-offset:2px; }
+
+  /* lead capture form */
+  .form-input{
+    width:100%; display:block; background:var(--paper); border:1px solid rgba(28,26,22,.15); border-radius:0.85rem;
+    padding:0.85rem 1.1rem; font-size:0.9rem; font-family:'Jost',sans-serif; color:var(--ink);
+    transition: border-color .35s ease, box-shadow .35s ease;
+  }
+  .form-input::placeholder{ color: rgba(28,26,22,.35); }
+  .form-input:focus{ outline:none; border-color:var(--gold); box-shadow:0 0 0 3px rgba(207,165,38,.18); }
+  select.form-input{
+    appearance:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%231C1A16' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round' opacity='.45'/%3E%3C/svg%3E");
+    background-repeat:no-repeat; background-position:right 1.1rem center; padding-right:2.6rem; cursor:pointer;
+  }
+</style>
+</head>
+<body class="antialiased">
+
+  <!-- ANNOUNCEMENT BAR -->
+  <div class="bg-[var(--green-deep)] text-[var(--cream)] text-center text-xs sm:text-sm tracking-[0.18em] uppercase py-2.5 px-4">
+    <span class="sparkle">✦</span>
+    <span class="ml-2" data-i18n="announcement">Transformez votre présence en ligne avec Iconique — stratégie, créativité et performance</span>
+    <span class="sparkle ml-2">✦</span>
+  </div>
+
+  <!-- NAV -->
+  <header id="nav" class="fixed top-[34px] sm:top-[38px] inset-x-0 z-50">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10">
+      <div class="flex items-center justify-between h-20">
+        <a href="#top" class="flex items-center gap-3 group">
+          <img src="Brand_assets/icon-crop.png" alt="" class="w-10 h-10 sm:w-11 sm:h-11 shrink-0" loading="eager">
+          <span class="font-display text-[1.7rem] leading-none font-black tracking-tight">Iconique</span>
+          <span class="hidden sm:block text-[0.6rem] tracking-[0.3em] uppercase text-[var(--ink)]/60 border-l border-[var(--ink)]/20 pl-2.5 ml-0.5 pt-1">Digital<br>Marketing</span>
+        </a>
+
+        <nav class="hidden lg:flex items-center gap-10 text-[0.78rem] tracking-[0.18em] uppercase font-medium">
+          <a href="#services" class="nav-link" data-i18n="nav_services">Services</a>
+          <a href="#process" class="nav-link" data-i18n="nav_process">Notre ADN</a>
+          <a href="#work" class="nav-link" data-i18n="nav_work">Réalisations</a>
+          <a href="#testimonials" class="nav-link" data-i18n="nav_testimonials">Avis</a>
+          <a href="#contact" class="nav-link" data-i18n="nav_contact">Contact</a>
+        </nav>
+
+        <div class="flex items-center gap-3">
+          <div class="lang-toggle hidden sm:inline-flex" role="group" aria-label="Language">
+            <button type="button" class="lang-btn" data-lang="fr">FR</button>
+            <button type="button" class="lang-btn" data-lang="en">EN</button>
+          </div>
+          <a href="#contact" class="btn-primary hidden sm:inline-flex items-center rounded-full px-6 py-3 text-[0.72rem] tracking-[0.18em] uppercase font-semibold" data-i18n="nav_cta">Discutons</a>
+          <button id="menu-btn" aria-label="Toggle menu" aria-expanded="false" class="lg:hidden flex flex-col gap-[5px] p-2 -m-2">
+            <span class="block w-6 h-[1.5px] bg-[var(--ink)] transition-transform duration-300" id="bar1"></span>
+            <span class="block w-6 h-[1.5px] bg-[var(--ink)] transition-opacity duration-300" id="bar2"></span>
+            <span class="block w-6 h-[1.5px] bg-[var(--ink)] transition-transform duration-300" id="bar3"></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- mobile menu -->
+      <div id="mobile-menu" class="lg:hidden overflow-hidden max-h-0 opacity-0 -mx-6 lg:-mx-10 bg-[var(--cream)] rounded-b-[1.75rem] shadow-card">
+        <div class="flex flex-col gap-5 px-6 lg:px-10 pb-8 pt-2 text-sm tracking-[0.18em] uppercase font-medium">
+          <a href="#services" class="nav-link self-start" data-i18n="nav_services">Services</a>
+          <a href="#process" class="nav-link self-start" data-i18n="nav_process">Notre ADN</a>
+          <a href="#work" class="nav-link self-start" data-i18n="nav_work">Réalisations</a>
+          <a href="#testimonials" class="nav-link self-start" data-i18n="nav_testimonials">Avis</a>
+          <div class="lang-toggle self-start mt-1" role="group" aria-label="Language">
+            <button type="button" class="lang-btn" data-lang="fr">FR</button>
+            <button type="button" class="lang-btn" data-lang="en">EN</button>
+          </div>
+          <a href="#contact" class="btn-primary inline-flex items-center justify-center rounded-full px-6 py-3.5 text-[0.72rem] mt-2" data-i18n="nav_cta">Discutons</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="top" class="relative pt-[148px] sm:pt-[156px] pb-24 lg:pb-32 px-6 lg:px-10 overflow-hidden">
+    <!-- decorative sunburst -->
+    <div class="sunburst spin-slow pointer-events-none absolute -top-24 -right-32 w-[460px] h-[460px] opacity-70"></div>
+    <div class="pointer-events-none absolute top-1/3 left-[-120px] w-[260px] h-[260px] rounded-full bg-[var(--gold-pale)] opacity-40 blur-3xl"></div>
+
+    <div class="max-w-7xl mx-auto relative">
+      <div class="flex flex-col lg:grid lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+
+        <div class="lg:col-span-7 min-w-0 reveal">
+          <div class="inline-flex items-center gap-2 text-[0.72rem] tracking-[0.32em] uppercase font-semibold text-[var(--ink)]/70 mb-7">
+            <span class="sparkle text-base">✦</span> <span data-i18n="hero_badge">Studio Créatif &amp; Maison de Marque</span>
+          </div>
+
+          <h1 class="font-display font-black leading-[0.98] tracking-[-0.03em] text-[clamp(2.8rem,7vw,5.5rem)]" data-i18n="hero_h1">
+            Avant d'être du marketing,
+            <span class="block italic font-medium" style="font-variation-settings: 'SOFT' 60;">nous sommes des créateurs.</span>
+          </h1>
+
+          <p class="mt-7 max-w-lg text-[1.05rem] leading-[1.75] text-[var(--ink)]/75" data-i18n="hero_paragraph">
+            Iconique Digital est une maison de création&nbsp;: stratégie, identité de marque, contenu et production, pensés avec la rigueur d'une agence et la sensibilité d'un studio créatif.
+          </p>
+
+          <div class="mt-9 flex flex-wrap items-center gap-4">
+            <a href="#contact" class="btn-gold inline-flex items-center gap-2 rounded-full px-8 py-4 text-[0.78rem] tracking-[0.18em] uppercase font-semibold">
+              <span data-i18n="hero_cta_primary">Démarrer votre projet</span>
+              <span aria-hidden="true">→</span>
+            </a>
+            <a href="#work" class="btn-outline inline-flex items-center rounded-full px-8 py-4 text-[0.78rem] tracking-[0.18em] uppercase font-semibold" data-i18n="hero_cta_secondary">
+              Voir nos réalisations
+            </a>
+          </div>
+
+          <div class="mt-14 flex flex-wrap items-center gap-x-10 gap-y-4">
+            <div>
+              <p class="font-display text-2xl sm:text-3xl font-bold" data-i18n="hero_pillar_1_title">Stratégie</p>
+              <p class="text-xs tracking-[0.18em] uppercase text-[var(--ink)]/55 mt-1" data-i18n="hero_pillar_1_sub">Sur-mesure</p>
+            </div>
+            <div class="w-px h-10 bg-[var(--ink)]/15 hidden sm:block"></div>
+            <div>
+              <p class="font-display text-2xl sm:text-3xl font-bold" data-i18n="hero_pillar_2_title">Créativité</p>
+              <p class="text-xs tracking-[0.18em] uppercase text-[var(--ink)]/55 mt-1" data-i18n="hero_pillar_2_sub">&amp; Innovation</p>
+            </div>
+            <div class="w-px h-10 bg-[var(--ink)]/15 hidden sm:block"></div>
+            <div>
+              <p class="font-display text-2xl sm:text-3xl font-bold" data-i18n="hero_pillar_3_title">Performance</p>
+              <p class="text-xs tracking-[0.18em] uppercase text-[var(--ink)]/55 mt-1" data-i18n="hero_pillar_3_sub">Mesurable</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 min-w-0 relative reveal" style="transition-delay:.15s">
+          <div class="relative aspect-[4/5] max-w-md mx-auto rotate-[1.5deg]">
+            <div class="img-treat rounded-[2rem] w-full h-full shadow-card">
+              <img src="images/hero-atelier.jpg" alt="Atelier créatif Iconique — univers vintage et éditorial" data-i18n-attr="alt:hero_image_alt" loading="lazy">
+            </div>
+
+            <!-- floating review card -->
+            <div class="absolute -left-6 sm:-left-10 bottom-10 bg-[var(--paper)] rounded-2xl shadow-card px-5 py-4 max-w-[210px] -rotate-2 lift">
+              <div class="flex items-center gap-1 text-[var(--gold)] text-sm mb-1.5">
+                <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+              </div>
+              <p class="text-xs leading-snug text-[var(--ink)]/75" data-i18n="hero_review">« L'équipe a su capter notre vision et traduire notre identité en une image de marque forte. » — Tanya Beia, Zurijets</p>
+            </div>
+
+            <!-- stamp / logo -->
+            <div class="absolute -top-8 -right-6 sm:-right-10 w-28 sm:w-32 rotate-[8deg] lift">
+              <img src="Brand_assets/icon-crop.png" alt="Emblème Iconique" data-i18n-attr="alt:emblem_alt" class="emblem-shadow w-full">
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE STRIP -->
+  <div class="bg-[var(--ink)] py-3.5 -rotate-1 -mx-2 select-none">
+    <div class="marquee-track text-[var(--cream)]">
+      <div class="flex items-center gap-8 pr-8 text-[0.78rem] tracking-[0.32em] uppercase font-medium" data-i18n="marquee_track">
+        <span>Stratégie Digitale &amp; Branding</span><span class="sparkle">✦</span>
+        <span>Création de Contenu</span><span class="sparkle">✦</span>
+        <span>Community Management &amp; Publicité</span><span class="sparkle">✦</span>
+        <span>Stratégie Sur-Mesure</span><span class="sparkle">✦</span>
+        <span>Créativité &amp; Innovation</span><span class="sparkle">✦</span>
+        <span>Performance &amp; Résultats</span><span class="sparkle">✦</span>
+        <span>Collaboration &amp; Engagement</span><span class="sparkle">✦</span>
+      </div>
+      <div class="flex items-center gap-8 pr-8 text-[0.78rem] tracking-[0.32em] uppercase font-medium" aria-hidden="true" data-i18n="marquee_track">
+        <span>Stratégie Digitale &amp; Branding</span><span class="sparkle">✦</span>
+        <span>Création de Contenu</span><span class="sparkle">✦</span>
+        <span>Community Management &amp; Publicité</span><span class="sparkle">✦</span>
+        <span>Stratégie Sur-Mesure</span><span class="sparkle">✦</span>
+        <span>Créativité &amp; Innovation</span><span class="sparkle">✦</span>
+        <span>Performance &amp; Résultats</span><span class="sparkle">✦</span>
+        <span>Collaboration &amp; Engagement</span><span class="sparkle">✦</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- TRUST BAR -->
+  <section class="py-16 sm:py-20 px-6 lg:px-10">
+    <div class="max-w-7xl mx-auto reveal">
+      <p class="text-center text-xs tracking-[0.32em] uppercase text-[var(--ink)]/45 mb-10" data-i18n="trust_label">Ils nous font confiance</p>
+      <div class="flex flex-wrap items-center justify-center gap-x-14 sm:gap-x-20 gap-y-8 font-display text-2xl sm:text-3xl font-bold text-[var(--ink)]/35">
+        <span>PRIVATE CLUB</span>
+        <span>MB CORPORATION</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" class="py-24 sm:py-32 px-6 lg:px-10 bg-[var(--paper)] relative overflow-hidden">
+    <div class="pointer-events-none absolute -bottom-40 -left-40 w-[420px] h-[420px] rounded-full bg-[var(--gold-pale)] opacity-30 blur-3xl"></div>
+    <div class="max-w-7xl mx-auto relative">
+      <div class="max-w-2xl reveal">
+        <p class="text-[0.72rem] tracking-[0.32em] uppercase font-semibold text-[var(--gold)] mb-5"><span class="sparkle">✦</span> <span data-i18n="services_eyebrow">Nos Savoir-Faire</span></p>
+        <h2 class="font-display font-black tracking-[-0.025em] leading-[1.05] text-[clamp(2.2rem,5vw,3.6rem)]" data-i18n="services_heading">
+          Des solutions sur-mesure, pensées comme des créations.
+        </h2>
+        <p class="mt-6 text-[1.05rem] leading-[1.75] text-[var(--ink)]/70" data-i18n="services_subheading">
+          Chez Iconique, chaque mission est abordée avec la rigueur d'une agence et le regard d'un studio créatif — stratégie, contenu et identité au service de votre image.
+        </p>
+      </div>
+
+      <div class="mt-16 grid sm:grid-cols-2 lg:grid-cols-3 gap-px bg-[var(--ink)]/10 rounded-[1.75rem] overflow-hidden shadow-card">
+
+        <div class="bg-[var(--paper)] reveal" style="transition-delay:.05s">
+          <div class="img-treat aspect-[4/3]">
+            <img src="images/service-branding.jpg" alt="" data-i18n-attr="alt:service_1_image_alt" loading="lazy">
+          </div>
+          <div class="p-9 sm:p-10">
+            <span class="num-outline">01</span>
+            <h3 class="font-display text-xl font-bold mt-5 mb-3" data-i18n="service_1_title">Stratégie Digitale &amp; Branding</h3>
+            <p class="text-sm leading-[1.75] text-[var(--ink)]/65" data-i18n="service_1_desc">Des stratégies sur-mesure pour maximiser votre impact : positionnement, identité de marque et plan d'action pensés pour vos objectifs.</p>
+          </div>
+        </div>
+
+        <div class="bg-[var(--paper)] reveal" style="transition-delay:.1s">
+          <div class="img-treat aspect-[4/3]">
+            <img src="images/service-content.jpg" alt="" data-i18n-attr="alt:service_2_image_alt" loading="lazy">
+          </div>
+          <div class="p-9 sm:p-10">
+            <span class="num-outline">02</span>
+            <h3 class="font-display text-xl font-bold mt-5 mb-3" data-i18n="service_2_title">Création de Contenu</h3>
+            <p class="text-sm leading-[1.75] text-[var(--ink)]/65" data-i18n="service_2_desc">Visuels, vidéos et messages qui captivent votre audience et renforcent votre image — un contenu pensé pour marquer les esprits.</p>
+          </div>
+        </div>
+
+        <div class="bg-[var(--paper)] reveal" style="transition-delay:.15s">
+          <div class="img-treat aspect-[4/3]">
+            <img src="images/service-community.jpg" alt="" data-i18n-attr="alt:service_3_image_alt" loading="lazy">
+          </div>
+          <div class="p-9 sm:p-10">
+            <span class="num-outline">03</span>
+            <h3 class="font-display text-xl font-bold mt-5 mb-3" data-i18n="service_3_title">Community Management &amp; Publicité en Ligne</h3>
+            <p class="text-sm leading-[1.75] text-[var(--ink)]/65" data-i18n="service_3_desc">Gestion de vos réseaux sociaux et campagnes publicitaires performantes, pour une croissance mesurable et durable.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS / SPOTLIGHT -->
+  <section class="relative py-24 sm:py-32 px-6 lg:px-10 bg-[var(--green-deep)] text-[var(--cream)] overflow-hidden">
+    <div class="pointer-events-none absolute top-[-10%] left-1/2 -translate-x-1/2 w-[800px] h-[800px] rounded-full" style="background: radial-gradient(circle, rgba(232,188,82,.16), transparent 65%);"></div>
+    <div class="sunburst-light pointer-events-none absolute -bottom-40 -left-40 w-[420px] h-[420px] opacity-40 spin-slow"></div>
+
+    <div class="max-w-7xl mx-auto relative">
+      <div class="text-center max-w-2xl mx-auto reveal">
+        <p class="text-[0.72rem] tracking-[0.32em] uppercase font-semibold text-[var(--gold-light)] mb-5"><span class="sparkle">✦</span> <span data-i18n="vision_eyebrow">Notre Vision</span></p>
+        <h2 class="font-display font-black tracking-[-0.025em] leading-[1.05] text-[clamp(2.2rem,5vw,3.6rem)]" data-i18n="vision_heading">
+          Notre vision,<br> votre succès.
+        </h2>
+        <p class="mt-7 text-[1.05rem] leading-[1.75] text-[var(--cream)]/70" data-i18n="vision_lead">
+          Donner aux entreprises les moyens de briller dans un monde digital en perpétuelle évolution.
+        </p>
+      </div>
+
+      <div class="mt-16 grid sm:grid-cols-2 gap-8 max-w-4xl mx-auto">
+        <div class="reveal bg-[var(--cream)]/[0.05] border border-[var(--cream)]/10 rounded-2xl p-8 sm:p-10" style="transition-delay:.05s">
+          <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden shadow-gold lift mb-6">
+            <img src="images/vision-strategy.png" alt="" class="w-full h-full object-cover" aria-hidden="true">
+          </div>
+          <p class="font-display text-xl sm:text-2xl font-semibold leading-snug" data-i18n="vision_card_1">Stratégie, innovation et impact guident chacune de nos actions.</p>
+        </div>
+        <div class="reveal bg-[var(--cream)]/[0.05] border border-[var(--cream)]/10 rounded-2xl p-8 sm:p-10" style="transition-delay:.1s">
+          <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden shadow-gold lift mb-6">
+            <img src="images/vision-growth.png" alt="" class="w-full h-full object-cover" aria-hidden="true">
+          </div>
+          <p class="font-display text-xl sm:text-2xl font-semibold leading-snug" data-i18n="vision_card_2">Nous transformons chaque projet en une réussite mesurable et durable.</p>
+        </div>
+      </div>
+
+      <p class="mt-14 text-center max-w-2xl mx-auto text-[1.05rem] leading-[1.75] text-[var(--cream)]/70 reveal" data-i18n="vision_closing" style="transition-delay:.15s">
+        Iconique, c'est l'aboutissement d'un parcours dédié au marketing et à l'efficacité.
+      </p>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="process" class="py-24 sm:py-32 px-6 lg:px-10">
+    <div class="max-w-7xl mx-auto">
+      <div class="max-w-2xl reveal">
+        <p class="text-[0.72rem] tracking-[0.32em] uppercase font-semibold text-[var(--gold)] mb-5"><span class="sparkle">✦</span> <span data-i18n="adn_eyebrow">Notre Identité</span></p>
+        <h2 class="font-display font-black tracking-[-0.025em] leading-[1.05] text-[clamp(2.2rem,5vw,3.6rem)]" data-i18n="adn_heading">
+          L'ADN Iconique.
+        </h2>
+      </div>
+
+      <div class="mt-16 divide-y divide-[var(--ink)]/10 border-t border-b border-[var(--ink)]/10">
+
+        <div class="grid sm:grid-cols-12 gap-6 py-9 items-center reveal">
+          <span class="sm:col-span-2 num-outline !text-[2.75rem] sm:!text-[3.5rem]">01</span>
+          <h3 class="sm:col-span-3 font-display text-xl sm:text-2xl font-bold" data-i18n="adn_1_title">Stratégie Sur-Mesure</h3>
+          <p class="sm:col-span-7 text-sm sm:text-base leading-[1.75] text-[var(--ink)]/65" data-i18n="adn_1_desc">Chaque marque est unique : nous créons des stratégies adaptées à vos objectifs.</p>
+        </div>
+
+        <div class="grid sm:grid-cols-12 gap-6 py-9 items-center reveal" style="transition-delay:.05s">
+          <span class="sm:col-span-2 num-outline !text-[2.75rem] sm:!text-[3.5rem]">02</span>
+          <h3 class="sm:col-span-3 font-display text-xl sm:text-2xl font-bold" data-i18n="adn_2_title">Créativité &amp; Innovation</h3>
+          <p class="sm:col-span-7 text-sm sm:text-base leading-[1.75] text-[var(--ink)]/65" data-i18n="adn_2_desc">Des contenus impactants qui captivent votre audience et renforcent votre image.</p>
+        </div>
+
+        <div class="grid sm:grid-cols-12 gap-6 py-9 items-center reveal" style="transition-delay:.1s">
+          <span class="sm:col-span-2 num-outline !text-[2.75rem] sm:!text-[3.5rem]">03</span>
+          <h3 class="sm:col-span-3 font-display text-xl sm:text-2xl font-bold" data-i18n="adn_3_title">Performance &amp; Résultats</h3>
+          <p class="sm:col-span-7 text-sm sm:text-base leading-[1.75] text-[var(--ink)]/65" data-i18n="adn_3_desc">Pas de promesses vides : nous nous concentrons sur des actions mesurables et efficaces.</p>
+        </div>
+
+        <div class="grid sm:grid-cols-12 gap-6 py-9 items-center reveal" style="transition-delay:.15s">
+          <span class="sm:col-span-2 num-outline !text-[2.75rem] sm:!text-[3.5rem]">04</span>
+          <h3 class="sm:col-span-3 font-display text-xl sm:text-2xl font-bold" data-i18n="adn_4_title">Collaboration &amp; Engagement</h3>
+          <p class="sm:col-span-7 text-sm sm:text-base leading-[1.75] text-[var(--ink)]/65" data-i18n="adn_4_desc">Votre succès est notre priorité : nous avançons ensemble vers l'excellence digitale.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK / FEATURED RESULTS -->
+  <section id="work" class="py-24 sm:py-32 px-6 lg:px-10 bg-[var(--paper)]">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6 reveal">
+        <div class="max-w-xl">
+          <p class="text-[0.72rem] tracking-[0.32em] uppercase font-semibold text-[var(--gold)] mb-5"><span class="sparkle">✦</span> <span data-i18n="work_eyebrow">Portfolio</span></p>
+          <h2 class="font-display font-black tracking-[-0.025em] leading-[1.05] text-[clamp(2.2rem,5vw,3.6rem)]" data-i18n="work_heading">
+            Nos réalisations.
+          </h2>
+          <p class="mt-6 text-[1.05rem] leading-[1.75] text-[var(--ink)]/70" data-i18n="work_subheading">
+            De notre propre identité à celle de nos clients, chaque projet est pensé avec la même exigence créative et la même attention au détail.
+          </p>
+        </div>
+        <a href="#contact" class="btn-outline inline-flex items-center self-start sm:self-auto rounded-full px-7 py-3.5 text-[0.72rem] tracking-[0.18em] uppercase font-semibold whitespace-nowrap" data-i18n="work_cta">Discutons de votre projet</a>
+      </div>
+
+      <div class="mt-16 grid sm:grid-cols-2 gap-8">
+
+        <div class="group reveal sm:col-span-2">
+          <div class="rounded-[1.75rem] aspect-[16/9] sm:aspect-[21/9] shadow-card shadow-card-hover lift bg-[var(--green-deep)] relative overflow-hidden flex items-center justify-center">
+            <div class="sunburst-light spin-slow pointer-events-none absolute w-[320px] h-[320px] opacity-25"></div>
+            <div class="pointer-events-none absolute inset-0" style="background: radial-gradient(circle at 30% 30%, rgba(232,188,82,.2), transparent 60%);"></div>
+            <img src="Brand_assets/lockup-black-crop.png" alt="Iconique Digital" class="relative z-10 w-40 sm:w-48 emblem-shadow-cream transition-transform duration-700 ease-out group-hover:scale-105" loading="lazy">
+          </div>
+          <div class="mt-5">
+            <h3 class="font-display text-xl font-bold">Iconique Digital</h3>
+            <p class="text-sm text-[var(--ink)]/60 mt-1" data-i18n="work_1_desc">Identité de marque &amp; direction artistique</p>
+          </div>
+        </div>
+
+        <div class="group reveal" style="transition-delay:.05s">
+          <div class="img-treat rounded-[1.75rem] aspect-[4/3] shadow-card shadow-card-hover lift">
+            <img src="images/portfolio-private-club.jpg" alt="Private Club" loading="lazy">
+          </div>
+          <div class="mt-5">
+            <h3 class="font-display text-xl font-bold">Private Club</h3>
+            <p class="text-sm text-[var(--ink)]/60 mt-1" data-i18n="work_2_desc">Conciergerie privée de luxe</p>
+          </div>
+        </div>
+
+        <div class="group reveal" style="transition-delay:.1s">
+          <div class="img-treat rounded-[1.75rem] aspect-[4/3] shadow-card shadow-card-hover lift">
+            <img src="images/portfolio-mb-corporation.jpg" alt="MB Corporation" loading="lazy">
+          </div>
+          <div class="mt-5">
+            <h3 class="font-display text-xl font-bold">MB Corporation</h3>
+            <p class="text-sm text-[var(--ink)]/60 mt-1" data-i18n="work_3_desc">Immobilier &amp; éco-construction</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials" class="py-24 sm:py-32 px-6 lg:px-10 bg-[var(--cream-deep)] relative overflow-hidden">
+    <div class="max-w-7xl mx-auto">
+      <div class="max-w-2xl mx-auto text-center reveal">
+        <p class="text-[0.72rem] tracking-[0.32em] uppercase font-semibold text-[var(--gold)] mb-5"><span class="sparkle">✦</span> <span data-i18n="testimonial_eyebrow">Paroles de Client</span></p>
+        <h2 class="font-display font-black tracking-[-0.025em] leading-[1.05] text-[clamp(2.2rem,5vw,3.6rem)]" data-i18n="testimonial_heading">
+          Ce qu'ils en disent.
+        </h2>
+      </div>
+
+      <div class="mt-16 -mx-6 lg:-mx-10 relative overflow-hidden marquee-fade reveal">
+        <div class="testimonial-marquee">
+          <div class="flex items-stretch gap-8 pr-8">
+
+            <div class="w-[300px] sm:w-[380px] shrink-0 bg-[var(--paper)] rounded-[1.75rem] p-8 sm:p-10 shadow-card shadow-card-hover lift flex flex-col">
+              <p class="font-display text-4xl text-[var(--gold)] leading-none mb-3">"</p>
+              <p class="text-[0.95rem] sm:text-base leading-[1.8] text-[var(--ink)]/80 flex-1" data-i18n="testimonial_1_quote">Collaborer avec Iconique Digital Marketing a été une expérience des plus satisfaisantes pour Zurijets. Dès le départ, l'équipe a su capter notre vision et traduire notre identité en une image de marque forte et distinctive. Le logo et le branding conçus reflètent parfaitement l'élégance et le prestige que nous souhaitions transmettre.</p>
+              <div class="mt-8 flex items-center gap-3">
+                <div class="w-11 h-11 rounded-full bg-[var(--gold)] text-[var(--ink)] flex items-center justify-center font-display font-bold text-sm shrink-0">TB</div>
+                <div class="text-left">
+                  <p class="font-semibold text-sm">Tanya Beia</p>
+                  <p class="text-xs text-[var(--ink)]/55" data-i18n="testimonial_1_role">Directrice Générale, Zurijets</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="w-[300px] sm:w-[380px] shrink-0 bg-[var(--paper)] rounded-[1.75rem] p-8 sm:p-10 shadow-card shadow-card-hover lift flex flex-col">
+              <p class="font-display text-4xl text-[var(--gold)] leading-none mb-3">"</p>
+              <p class="text-[0.95rem] sm:text-base leading-[1.8] text-[var(--ink)]/80 flex-1" data-i18n="testimonial_2_quote">Iconique a abordé notre image avec une sensibilité que nous n'avions pas trouvée chez d'autres agences. Chaque proposition reflétait une vraie compréhension de notre univers, loin des approches standardisées.</p>
+              <div class="mt-8 flex items-center gap-3">
+                <div class="w-11 h-11 rounded-full bg-[var(--green)] text-[var(--cream)] flex items-center justify-center font-display font-bold text-sm shrink-0">PC</div>
+                <div class="text-left">
+                  <p class="font-semibold text-sm">Private Club</p>
+                  <p class="text-xs text-[var(--ink)]/55" data-i18n="testimonial_2_role">Conciergerie privée de luxe</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="w-[300px] sm:w-[380px] shrink-0 bg-[var(--paper)] rounded-[1.75rem] p-8 sm:p-10 shadow-card shadow-card-hover lift flex flex-col">
+              <p class="font-display text-4xl text-[var(--gold)] leading-none mb-3">"</p>
+              <p class="text-[0.95rem] sm:text-base leading-[1.8] text-[var(--ink)]/80 flex-1" data-i18n="testimonial_3_quote">Le travail mené avec Iconique a apporté une vraie cohérence à notre identité visuelle. Nos supports de communication sont aujourd'hui alignés avec l'image que nous souhaitions transmettre.</p>
+              <div class="mt-8 flex items-center gap-3">
+                <div class="w-11 h-11 rounded-full bg-[var(--ink)] text-[var(--cream)] flex items-center justify-center font-display font-bold text-sm shrink-0">MB</div>
+                <div class="text-left">
+                  <p class="font-semibold text-sm">MB Corporation</p>
+                  <p class="text-xs text-[var(--ink)]/55" data-i18n="testimonial_3_role">Holding &amp; investissement</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="w-[300px] sm:w-[380px] shrink-0 bg-[var(--paper)] rounded-[1.75rem] p-8 sm:p-10 shadow-card shadow-card-hover lift flex flex-col">
+              <p class="font-display text-4xl text-[var(--gold)] leading-none mb-3">"</p>
+              <p class="text-[0.95rem] sm:text-base leading-[1.8] text-[var(--ink)]/80 flex-1" data-i18n="testimonial_4_quote">Grâce à Iconique, notre présence sur les réseaux sociaux a explosé. Le contenu créé est toujours fidèle à notre identité et notre communauté n'a jamais été aussi engagée.</p>
+              <div class="mt-8 flex items-center gap-3">
+                <div class="w-11 h-11 rounded-full bg-[var(--gold-light)] text-[var(--ink)] flex items-center justify-center font-display font-bold text-sm shrink-0">SL</div>
+                <div class="text-left">
+                  <p class="font-semibold text-sm">Sarah Loemba</p>
+                  <p class="text-xs text-[var(--ink)]/55" data-i18n="testimonial_4_role">Fondatrice, Bantu Beauty</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="w-[300px] sm:w-[380px] shrink-0 bg-[var(--paper)] rounded-[1.75rem] p-8 sm:p-10 shadow-card shadow-card-hover lift flex flex-col">
+              <p class="font-display text-4xl text-[var(--gold)] leading-none mb-3">"</p>
+              <p class="text-[0.95rem] sm:text-base leading-[1.8] text-[var(--ink)]/80 flex-1" data-i18n="testimonial_5_quote">Une équipe réactive, créative et à l'écoute. Iconique a su transformer notre vision en une stratégie digitale claire et efficace, avec des résultats visibles dès les premières semaines.</p>
+              <div class="mt-8 flex items-center gap-3">
+                <div class="w-11 h-11 rounded-full bg-[var(--green-light)] text-[var(--cream)] flex items-center justify-center font-display font-bold text-sm shrink-0">JN</div>
+                <div class="text-left">
+                  <p class="font-semibold text-sm">Joseph Ngoma</p>
+                  <p class="text-xs text-[var(--ink)]/55" data-i18n="testimonial_5_role">Directeur Marketing, Atlantic Trading</p>
+                </div>
+              </div>
+            </div>
+
+          </div>
+          <div class="flex items-stretch gap-8 pr-8" aria-hidden="true">
+
+            <div class="w-[300px] sm:w-[380px] shrink-0 bg-[var(--paper)] rounded-[1.75rem] p-8 sm:p-10 shadow-card shadow-card-hover lift flex flex-col">
+              <p class="font-display text-4xl text-[var(--gold)] leading-none mb-3">"</p>
+              <p class="text-[0.95rem] sm:text-base leading-[1.8] text-[var(--ink)]/80 flex-1" data-i18n="testimonial_1_quote">Collaborer avec Iconique Digital Marketing a été une expérience des plus satisfaisantes pour Zurijets. Dès le départ, l'équipe a su capter notre vision et traduire notre identité en une image de marque forte et distinctive. Le logo et le branding conçus reflètent parfaitement l'élégance et le prestige que nous souhaitions transmettre.</p>
+              <div class="mt-8 flex items-center gap-3">
+                <div class="w-11 h-11 rounded-full bg-[var(--gold)] text-[var(--ink)] flex items-center justify-center font-display font-bold text-sm shrink-0">TB</div>
+                <div class="text-left">
+                  <p class="font-semibold text-sm">Tanya Beia</p>
+                  <p class="text-xs text-[var(--ink)]/55" data-i18n="testimonial_1_role">Directrice Générale, Zurijets</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="w-[300px] sm:w-[380px] shrink-0 bg-[var(--paper)] rounded-[1.75rem] p-8 sm:p-10 shadow-card shadow-card-hover lift flex flex-col">
+              <p class="font-display text-4xl text-[var(--gold)] leading-none mb-3">"</p>
+              <p class="text-[0.95rem] sm:text-base leading-[1.8] text-[var(--ink)]/80 flex-1" data-i18n="testimonial_2_quote">Iconique a abordé notre image avec une sensibilité que nous n'avions pas trouvée chez d'autres agences. Chaque proposition reflétait une vraie compréhension de notre univers, loin des approches standardisées.</p>
+              <div class="mt-8 flex items-center gap-3">
+                <div class="w-11 h-11 rounded-full bg-[var(--green)] text-[var(--cream)] flex items-center justify-center font-display font-bold text-sm shrink-0">PC</div>
+                <div class="text-left">
+                  <p class="font-semibold text-sm">Private Club</p>
+                  <p class="text-xs text-[var(--ink)]/55" data-i18n="testimonial_2_role">Conciergerie privée de luxe</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="w-[300px] sm:w-[380px] shrink-0 bg-[var(--paper)] rounded-[1.75rem] p-8 sm:p-10 shadow-card shadow-card-hover lift flex flex-col">
+              <p class="font-display text-4xl text-[var(--gold)] leading-none mb-3">"</p>
+              <p class="text-[0.95rem] sm:text-base leading-[1.8] text-[var(--ink)]/80 flex-1" data-i18n="testimonial_3_quote">Le travail mené avec Iconique a apporté une vraie cohérence à notre identité visuelle. Nos supports de communication sont aujourd'hui alignés avec l'image que nous souhaitions transmettre.</p>
+              <div class="mt-8 flex items-center gap-3">
+                <div class="w-11 h-11 rounded-full bg-[var(--ink)] text-[var(--cream)] flex items-center justify-center font-display font-bold text-sm shrink-0">MB</div>
+                <div class="text-left">
+                  <p class="font-semibold text-sm">MB Corporation</p>
+                  <p class="text-xs text-[var(--ink)]/55" data-i18n="testimonial_3_role">Holding &amp; investissement</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="w-[300px] sm:w-[380px] shrink-0 bg-[var(--paper)] rounded-[1.75rem] p-8 sm:p-10 shadow-card shadow-card-hover lift flex flex-col">
+              <p class="font-display text-4xl text-[var(--gold)] leading-none mb-3">"</p>
+              <p class="text-[0.95rem] sm:text-base leading-[1.8] text-[var(--ink)]/80 flex-1" data-i18n="testimonial_4_quote">Grâce à Iconique, notre présence sur les réseaux sociaux a explosé. Le contenu créé est toujours fidèle à notre identité et notre communauté n'a jamais été aussi engagée.</p>
+              <div class="mt-8 flex items-center gap-3">
+                <div class="w-11 h-11 rounded-full bg-[var(--gold-light)] text-[var(--ink)] flex items-center justify-center font-display font-bold text-sm shrink-0">SL</div>
+                <div class="text-left">
+                  <p class="font-semibold text-sm">Sarah Loemba</p>
+                  <p class="text-xs text-[var(--ink)]/55" data-i18n="testimonial_4_role">Fondatrice, Bantu Beauty</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="w-[300px] sm:w-[380px] shrink-0 bg-[var(--paper)] rounded-[1.75rem] p-8 sm:p-10 shadow-card shadow-card-hover lift flex flex-col">
+              <p class="font-display text-4xl text-[var(--gold)] leading-none mb-3">"</p>
+              <p class="text-[0.95rem] sm:text-base leading-[1.8] text-[var(--ink)]/80 flex-1" data-i18n="testimonial_5_quote">Une équipe réactive, créative et à l'écoute. Iconique a su transformer notre vision en une stratégie digitale claire et efficace, avec des résultats visibles dès les premières semaines.</p>
+              <div class="mt-8 flex items-center gap-3">
+                <div class="w-11 h-11 rounded-full bg-[var(--green-light)] text-[var(--cream)] flex items-center justify-center font-display font-bold text-sm shrink-0">JN</div>
+                <div class="text-left">
+                  <p class="font-semibold text-sm">Joseph Ngoma</p>
+                  <p class="text-xs text-[var(--ink)]/55" data-i18n="testimonial_5_role">Directeur Marketing, Atlantic Trading</p>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA / CONTACT -->
+  <section id="contact" class="relative py-24 sm:py-32 px-6 lg:px-10 bg-[var(--green-deep)] text-[var(--cream)] overflow-hidden">
+    <div class="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[900px] rounded-full" style="background: radial-gradient(circle, rgba(232,188,82,.14), transparent 60%);"></div>
+
+    <div class="max-w-7xl mx-auto relative">
+      <div class="grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+
+        <div class="lg:col-span-5 reveal">
+          <img src="Brand_assets/lockup-black-crop.png" alt="Iconique — Digital Marketing" class="emblem-shadow-cream mb-10 w-44 sm:w-52">
+          <p class="text-[0.72rem] tracking-[0.32em] uppercase font-semibold text-[var(--gold-light)] mb-5" data-i18n="cta_eyebrow">Discutons</p>
+          <h2 class="font-display font-black tracking-[-0.025em] leading-[1.05] text-[clamp(2.4rem,6vw,4.2rem)]" data-i18n="cta_heading">
+            Prêt à devenir<br><span class="italic font-medium" style="font-variation-settings: 'SOFT' 60;">Iconique ?</span>
+          </h2>
+          <p class="mt-7 max-w-xl text-[1.05rem] leading-[1.75] text-[var(--cream)]/75" data-i18n="cta_paragraph">
+            Remplissez le formulaire ci-contre : notre équipe revient vers vous rapidement pour échanger sur votre projet — sans engagement, juste une vraie conversation sur votre marque et son potentiel.
+          </p>
+
+          <div class="mt-10 space-y-4 text-sm">
+            <a href="https://wa.me/242069840882?text=Bonjour%20Iconique%20Digital%2C%20je%20vous%20contacte%20pour%20obtenir%20plus%20d%27informations%20sur%20vos%20services" target="_blank" rel="noopener" class="flex items-center gap-3 text-[var(--cream)]/80 hover:text-[var(--gold-light)] transition-colors rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--gold)]">
+              <span class="w-10 h-10 rounded-full border border-[var(--cream)]/20 flex items-center justify-center shrink-0 overflow-hidden" aria-hidden="true"><img src="images/whatsapp-icon.png" alt="" class="w-full h-full object-cover"></span>
+              +242 06 984 08 82
+            </a>
+            <a href="mailto:info@iconiquedigitalmarketing.com" class="flex items-center gap-3 text-[var(--cream)]/80 hover:text-[var(--gold-light)] transition-colors rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--gold)]">
+              <span class="w-10 h-10 rounded-full border border-[var(--cream)]/20 flex items-center justify-center shrink-0 overflow-hidden" aria-hidden="true"><img src="images/email-icon.png" alt="" class="w-full h-full object-cover"></span>
+              <span data-i18n="cta_btn_primary">Nous écrire</span>
+            </a>
+            <a href="https://www.instagram.com/iconique.digital?igsh=MW1pd2l6ZXE3aGp2YQ%3D%3D&amp;utm_source=qr" target="_blank" rel="noopener" class="flex items-center gap-3 text-[var(--cream)]/80 hover:text-[var(--gold-light)] transition-colors rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--gold)]">
+              <span class="w-10 h-10 rounded-full border border-[var(--cream)]/20 flex items-center justify-center shrink-0 overflow-hidden" aria-hidden="true"><img src="images/instagram-icon.png" alt="" class="w-full h-full object-cover"></span>
+              @iconique.digital
+            </a>
+          </div>
+
+          <a href="#services" class="btn-outline-cream mt-10 inline-flex items-center rounded-full px-9 py-4 text-[0.78rem] tracking-[0.18em] uppercase font-semibold" data-i18n="cta_btn_secondary">
+            Découvrir nos services
+          </a>
+        </div>
+
+        <div class="lg:col-span-7 reveal" style="transition-delay:.1s">
+          <form id="lead-form" class="bg-[var(--cream)] text-[var(--ink)] rounded-[1.75rem] p-7 sm:p-10 shadow-card grid grid-cols-1 sm:grid-cols-2 gap-5" novalidate>
+            <p class="sm:col-span-2 font-display text-xl sm:text-2xl font-bold -mt-1 mb-1" data-i18n="form_heading">Parlons de votre projet</p>
+
+            <div>
+              <label for="lead-firstname" class="block text-xs tracking-[0.18em] uppercase font-medium text-[var(--ink)]/55 mb-2" data-i18n="form_firstname_label">Prénom</label>
+              <input id="lead-firstname" name="firstname" type="text" required autocomplete="given-name" class="form-input">
+            </div>
+            <div>
+              <label for="lead-lastname" class="block text-xs tracking-[0.18em] uppercase font-medium text-[var(--ink)]/55 mb-2" data-i18n="form_lastname_label">Nom</label>
+              <input id="lead-lastname" name="lastname" type="text" required autocomplete="family-name" class="form-input">
+            </div>
+            <div class="sm:col-span-2">
+              <label for="lead-company" class="block text-xs tracking-[0.18em] uppercase font-medium text-[var(--ink)]/55 mb-2" data-i18n="form_company_label">Entreprise</label>
+              <input id="lead-company" name="company" type="text" autocomplete="organization" class="form-input">
+            </div>
+            <div>
+              <label for="lead-email" class="block text-xs tracking-[0.18em] uppercase font-medium text-[var(--ink)]/55 mb-2" data-i18n="form_email_label">Adresse email</label>
+              <input id="lead-email" name="email" type="email" required autocomplete="email" class="form-input">
+            </div>
+            <div>
+              <label for="lead-phone" class="block text-xs tracking-[0.18em] uppercase font-medium text-[var(--ink)]/55 mb-2" data-i18n="form_phone_label">Numéro de téléphone</label>
+              <input id="lead-phone" name="phone" type="tel" required autocomplete="tel" class="form-input">
+            </div>
+            <div class="sm:col-span-2">
+              <label for="lead-project-type" class="block text-xs tracking-[0.18em] uppercase font-medium text-[var(--ink)]/55 mb-2" data-i18n="form_project_type_label">Type de projet</label>
+              <select id="lead-project-type" name="projectType" required class="form-input">
+                <option value="" data-i18n="form_project_type_placeholder">Sélectionnez une option</option>
+                <option value="Branding" data-i18n="form_project_type_branding">Branding</option>
+                <option value="Création de contenu" data-i18n="form_project_type_content">Création de contenu</option>
+                <option value="Gestion des réseaux sociaux" data-i18n="form_project_type_social">Gestion des réseaux sociaux</option>
+                <option value="Publicité digitale" data-i18n="form_project_type_ads">Publicité digitale</option>
+                <option value="Site web" data-i18n="form_project_type_website">Site web</option>
+                <option value="Autre" data-i18n="form_project_type_other">Autre</option>
+              </select>
+            </div>
+            <div class="sm:col-span-2">
+              <label for="lead-message" class="block text-xs tracking-[0.18em] uppercase font-medium text-[var(--ink)]/55 mb-2" data-i18n="form_message_label">Parlez-nous de votre projet</label>
+              <textarea id="lead-message" name="message" rows="4" class="form-input resize-none"></textarea>
+            </div>
+            <div class="sm:col-span-2 mt-2">
+              <button type="submit" class="btn-gold w-full inline-flex items-center justify-center gap-2 rounded-full px-9 py-4 text-[0.78rem] tracking-[0.18em] uppercase font-semibold">
+                <span data-i18n="form_submit">Envoyer ma demande</span> <span aria-hidden="true">→</span>
+              </button>
+              <p class="mt-4 text-xs text-[var(--ink)]/45 text-center" data-i18n="form_disclaimer">En cliquant sur « Envoyer », votre messagerie s'ouvrira avec un message pré-rempli destiné à notre équipe.</p>
+            </div>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-[var(--cream-deep)] pt-20 pb-10 px-6 lg:px-10">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-12 pb-14 border-b border-[var(--ink)]/10">
+
+        <div class="lg:col-span-1">
+          <img src="Brand_assets/lockup-white-crop.png" alt="Iconique — Digital Marketing" class="w-44 mb-6 -ml-1">
+          <p class="text-sm leading-[1.75] text-[var(--ink)]/65 max-w-xs" data-i18n="footer_about">Une maison de marketing digital qui façonne des marques mémorables — stratégie, contenu et campagnes avec précision.</p>
+          <div class="flex items-center gap-3 mt-7">
+            <a href="https://www.instagram.com/iconique.digital?igsh=MW1pd2l6ZXE3aGp2YQ%3D%3D&amp;utm_source=qr" target="_blank" rel="noopener" aria-label="Instagram" class="w-10 h-10 rounded-full border border-[var(--ink)]/15 flex items-center justify-center overflow-hidden lift hover:border-[var(--gold)] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--gold)]"><img src="images/instagram-icon.png" alt="" class="w-full h-full object-cover"></a>
+            <a href="mailto:info@iconiquedigitalmarketing.com" aria-label="Email" class="w-10 h-10 rounded-full border border-[var(--ink)]/15 flex items-center justify-center overflow-hidden lift hover:border-[var(--gold)] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--gold)]"><img src="images/email-icon.png" alt="" class="w-full h-full object-cover"></a>
+            <a href="https://wa.me/242069840882?text=Bonjour%20Iconique%20Digital%2C%20je%20vous%20contacte%20pour%20obtenir%20plus%20d%27informations%20sur%20vos%20services" target="_blank" rel="noopener" aria-label="WhatsApp" data-i18n-attr="aria-label:footer_phone_aria" class="w-10 h-10 rounded-full border border-[var(--ink)]/15 flex items-center justify-center overflow-hidden lift hover:border-[var(--gold)] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--gold)]"><img src="images/whatsapp-icon.png" alt="" class="w-full h-full object-cover"></a>
+          </div>
+        </div>
+
+        <div>
+          <p class="text-[0.72rem] tracking-[0.28em] uppercase font-semibold mb-6" data-i18n="footer_services_title">Services</p>
+          <ul class="space-y-3.5 text-sm text-[var(--ink)]/65">
+            <li><a href="#services" class="nav-link inline-block" data-i18n="service_1_title">Stratégie Digitale &amp; Branding</a></li>
+            <li><a href="#services" class="nav-link inline-block" data-i18n="service_2_title">Création de Contenu</a></li>
+            <li><a href="#services" class="nav-link inline-block" data-i18n="service_3_title">Community Management &amp; Publicité en Ligne</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="text-[0.72rem] tracking-[0.28em] uppercase font-semibold mb-6" data-i18n="footer_company_title">Navigation</p>
+          <ul class="space-y-3.5 text-sm text-[var(--ink)]/65">
+            <li><a href="#process" class="nav-link inline-block" data-i18n="nav_process">Notre ADN</a></li>
+            <li><a href="#work" class="nav-link inline-block" data-i18n="nav_work">Réalisations</a></li>
+            <li><a href="#testimonials" class="nav-link inline-block" data-i18n="nav_testimonials">Avis</a></li>
+            <li><a href="#contact" class="nav-link inline-block" data-i18n="nav_contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="text-[0.72rem] tracking-[0.28em] uppercase font-semibold mb-6" data-i18n="footer_newsletter_title">Le Cercle Iconique</p>
+          <p class="text-sm leading-[1.75] text-[var(--ink)]/65 mb-5" data-i18n="footer_newsletter_desc">Conseils marketing chaque mois — du concret, sans superflu.</p>
+          <form class="flex items-center gap-2" onsubmit="return false;">
+            <label for="footer-email" class="sr-only" data-i18n="footer_newsletter_label">Adresse e-mail</label>
+            <input id="footer-email" type="email" required placeholder="vous@marque.com" data-i18n-attr="placeholder:footer_newsletter_placeholder"
+              class="w-full bg-[var(--paper)] border border-[var(--ink)]/15 rounded-full px-5 py-3 text-sm placeholder:text-[var(--ink)]/40 focus:outline-none focus:border-[var(--gold)] transition-colors">
+            <button type="submit" aria-label="S'abonner" data-i18n-attr="aria-label:footer_newsletter_submit_aria" class="btn-primary shrink-0 rounded-full w-12 h-12 flex items-center justify-center text-sm">→</button>
+          </form>
+        </div>
+
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[var(--ink)]/50">
+        <p data-i18n="footer_copyright">© 2026 Iconique Digital Marketing. Tous droits réservés.</p>
+        <div class="flex items-center gap-2">
+          <span class="dot" style="background:var(--cream)"></span>
+          <span class="dot" style="background:var(--gold)"></span>
+          <span class="dot" style="background:var(--gold-light)"></span>
+          <span class="dot" style="background:var(--green)"></span>
+        </div>
+        <div class="flex items-center gap-6">
+          <a href="#" class="nav-link" data-i18n="footer_privacy">Confidentialité</a>
+          <a href="#" class="nav-link" data-i18n="footer_terms">Conditions</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // nav scroll state
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 40) nav.classList.add('scrolled');
+      else nav.classList.remove('scrolled');
+    });
+
+    // mobile menu toggle
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const bar1 = document.getElementById('bar1');
+    const bar2 = document.getElementById('bar2');
+    const bar3 = document.getElementById('bar3');
+    let menuOpen = false;
+    menuBtn.addEventListener('click', () => {
+      menuOpen = !menuOpen;
+      menuBtn.setAttribute('aria-expanded', menuOpen);
+      if (menuOpen) {
+        mobileMenu.style.maxHeight = mobileMenu.scrollHeight + 'px';
+        mobileMenu.style.opacity = '1';
+        bar1.style.transform = 'translateY(6.5px) rotate(45deg)';
+        bar2.style.opacity = '0';
+        bar3.style.transform = 'translateY(-6.5px) rotate(-45deg)';
+      } else {
+        mobileMenu.style.maxHeight = '0px';
+        mobileMenu.style.opacity = '0';
+        bar1.style.transform = 'none';
+        bar2.style.opacity = '1';
+        bar3.style.transform = 'none';
+      }
+    });
+    mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      if (menuOpen) menuBtn.click();
+    }));
+
+    // lead capture form — opens a pre-filled email to the team
+    const leadForm = document.getElementById('lead-form');
+    if (leadForm) {
+      leadForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const data = new FormData(leadForm);
+        const lines = [
+          `Prénom : ${data.get('firstname') || ''}`,
+          `Nom : ${data.get('lastname') || ''}`,
+          `Entreprise : ${data.get('company') || ''}`,
+          `Email : ${data.get('email') || ''}`,
+          `Téléphone : ${data.get('phone') || ''}`,
+          `Type de projet : ${data.get('projectType') || ''}`,
+          '',
+          'Message :',
+          data.get('message') || '',
+        ];
+        const subject = `Nouvelle demande — ${data.get('company') || data.get('firstname') || ''}`.trim();
+        const body = lines.join('\n');
+        window.location.href = `mailto:info@iconiquedigitalmarketing.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      });
+    }
+
+    // reveal on scroll
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // ---------------------------------------------------------------
+    // i18n — FR / EN
+    // ---------------------------------------------------------------
+    const translations = {
+      fr: {
+        announcement: `Transformez votre présence en ligne avec Iconique — stratégie, créativité et performance`,
+        nav_services: `Services`,
+        nav_process: `Notre ADN`,
+        nav_work: `Réalisations`,
+        nav_testimonials: `Avis`,
+        nav_contact: `Contact`,
+        nav_cta: `Discutons`,
+
+        hero_badge: `Studio Créatif &amp; Maison de Marque`,
+        hero_h1: `Avant d'être du marketing, <span class="block italic font-medium" style="font-variation-settings: 'SOFT' 60;">nous sommes des créateurs.</span>`,
+        hero_paragraph: `Iconique Digital est une maison de création&nbsp;: stratégie, identité de marque, contenu et production, pensés avec la rigueur d'une agence et la sensibilité d'un studio créatif.`,
+        hero_cta_primary: `Démarrer votre projet`,
+        hero_cta_secondary: `Voir nos réalisations`,
+        hero_pillar_1_title: `Stratégie`,
+        hero_pillar_1_sub: `Sur-mesure`,
+        hero_pillar_2_title: `Créativité`,
+        hero_pillar_2_sub: `&amp; Innovation`,
+        hero_pillar_3_title: `Performance`,
+        hero_pillar_3_sub: `Mesurable`,
+        hero_image_alt: `Atelier créatif Iconique — univers vintage et éditorial`,
+        hero_review: `« L'équipe a su capter notre vision et traduire notre identité en une image de marque forte. » — Tanya Beia, Zurijets`,
+        emblem_alt: `Emblème Iconique`,
+
+        marquee_track: `
+        <span>Stratégie Digitale &amp; Branding</span><span class="sparkle">✦</span>
+        <span>Création de Contenu</span><span class="sparkle">✦</span>
+        <span>Community Management &amp; Publicité</span><span class="sparkle">✦</span>
+        <span>Stratégie Sur-Mesure</span><span class="sparkle">✦</span>
+        <span>Créativité &amp; Innovation</span><span class="sparkle">✦</span>
+        <span>Performance &amp; Résultats</span><span class="sparkle">✦</span>
+        <span>Collaboration &amp; Engagement</span><span class="sparkle">✦</span>`,
+
+        trust_label: `Ils nous font confiance`,
+
+        services_eyebrow: `Nos Savoir-Faire`,
+        services_heading: `Des solutions sur-mesure, pensées comme des créations.`,
+        services_subheading: `Chez Iconique, chaque mission est abordée avec la rigueur d'une agence et le regard d'un studio créatif — stratégie, contenu et identité au service de votre image.`,
+        service_1_title: `Stratégie Digitale &amp; Branding`,
+        service_1_desc: `Des stratégies sur-mesure pour maximiser votre impact : positionnement, identité de marque et plan d'action pensés pour vos objectifs.`,
+        service_1_image_alt: `Caméra vintage — symbole de notre approche stratégique et créative`,
+        service_2_title: `Création de Contenu`,
+        service_2_desc: `Visuels, vidéos et messages qui captivent votre audience et renforcent votre image — un contenu pensé pour marquer les esprits.`,
+        service_2_image_alt: `Microphone de studio rétro — symbole de notre production de contenu`,
+        service_3_title: `Community Management &amp; Publicité en Ligne`,
+        service_3_desc: `Gestion de vos réseaux sociaux et campagnes publicitaires performantes, pour une croissance mesurable et durable.`,
+        service_3_image_alt: `Projecteur rétro — symbole de notre approche de la publicité digitale`,
+
+        vision_eyebrow: `Notre Vision`,
+        vision_heading: `Notre vision,<br> votre succès.`,
+        vision_lead: `Donner aux entreprises les moyens de briller dans un monde digital en perpétuelle évolution.`,
+        vision_card_1: `Stratégie, innovation et impact guident chacune de nos actions.`,
+        vision_card_2: `Nous transformons chaque projet en une réussite mesurable et durable.`,
+        vision_closing: `Iconique, c'est l'aboutissement d'un parcours dédié au marketing et à l'efficacité.`,
+
+        adn_eyebrow: `Notre Identité`,
+        adn_heading: `L'ADN Iconique.`,
+        adn_1_title: `Stratégie Sur-Mesure`,
+        adn_1_desc: `Chaque marque est unique : nous créons des stratégies adaptées à vos objectifs.`,
+        adn_2_title: `Créativité &amp; Innovation`,
+        adn_2_desc: `Des contenus impactants qui captivent votre audience et renforcent votre image.`,
+        adn_3_title: `Performance &amp; Résultats`,
+        adn_3_desc: `Pas de promesses vides : nous nous concentrons sur des actions mesurables et efficaces.`,
+        adn_4_title: `Collaboration &amp; Engagement`,
+        adn_4_desc: `Votre succès est notre priorité : nous avançons ensemble vers l'excellence digitale.`,
+
+        work_eyebrow: `Portfolio`,
+        work_heading: `Nos réalisations.`,
+        work_subheading: `De notre propre identité à celle de nos clients, chaque projet est pensé avec la même exigence créative et la même attention au détail.`,
+        work_cta: `Discutons de votre projet`,
+        work_1_desc: `Identité de marque &amp; direction artistique`,
+        work_2_desc: `Conciergerie privée de luxe`,
+        work_3_desc: `Holding &amp; investissement`,
+
+        testimonial_eyebrow: `Paroles de Client`,
+        testimonial_heading: `Ce qu'ils en disent.`,
+        testimonial_1_quote: `Collaborer avec Iconique Digital Marketing a été une expérience des plus satisfaisantes pour Zurijets. Dès le départ, l'équipe a su capter notre vision et traduire notre identité en une image de marque forte et distinctive. Le logo et le branding conçus reflètent parfaitement l'élégance et le prestige que nous souhaitions transmettre.`,
+        testimonial_1_role: `Directrice Générale, Zurijets`,
+        testimonial_2_quote: `Iconique a abordé notre image avec une sensibilité que nous n'avions pas trouvée chez d'autres agences. Chaque proposition reflétait une vraie compréhension de notre univers, loin des approches standardisées.`,
+        testimonial_2_role: `Conciergerie privée de luxe`,
+        testimonial_3_quote: `Le travail mené avec Iconique a apporté une vraie cohérence à notre identité visuelle. Nos supports de communication sont aujourd'hui alignés avec l'image que nous souhaitions transmettre.`,
+        testimonial_3_role: `Holding &amp; investissement`,
+        testimonial_4_quote: `Grâce à Iconique, notre présence sur les réseaux sociaux a explosé. Le contenu créé est toujours fidèle à notre identité et notre communauté n'a jamais été aussi engagée.`,
+        testimonial_4_role: `Fondatrice, Bantu Beauty`,
+        testimonial_5_quote: `Une équipe réactive, créative et à l'écoute. Iconique a su transformer notre vision en une stratégie digitale claire et efficace, avec des résultats visibles dès les premières semaines.`,
+        testimonial_5_role: `Directeur Marketing, Atlantic Trading`,
+
+        cta_eyebrow: `Discutons`,
+        cta_heading: `Prêt à devenir<br><span class="italic font-medium" style="font-variation-settings: 'SOFT' 60;">Iconique ?</span>`,
+        cta_paragraph: `Remplissez le formulaire ci-contre : notre équipe revient vers vous rapidement pour échanger sur votre projet — sans engagement, juste une vraie conversation sur votre marque et son potentiel.`,
+        cta_btn_primary: `Nous écrire`,
+        cta_btn_secondary: `Découvrir nos services`,
+
+        form_heading: `Parlons de votre projet`,
+        form_firstname_label: `Prénom`,
+        form_lastname_label: `Nom`,
+        form_company_label: `Entreprise`,
+        form_email_label: `Adresse email`,
+        form_phone_label: `Numéro de téléphone`,
+        form_project_type_label: `Type de projet`,
+        form_project_type_placeholder: `Sélectionnez une option`,
+        form_project_type_branding: `Branding`,
+        form_project_type_content: `Création de contenu`,
+        form_project_type_social: `Gestion des réseaux sociaux`,
+        form_project_type_ads: `Publicité digitale`,
+        form_project_type_website: `Site web`,
+        form_project_type_other: `Autre`,
+        form_message_label: `Parlez-nous de votre projet`,
+        form_submit: `Envoyer ma demande`,
+        form_disclaimer: `En cliquant sur « Envoyer », votre messagerie s'ouvrira avec un message pré-rempli destiné à notre équipe.`,
+
+        footer_about: `Une maison de marketing digital qui façonne des marques mémorables — stratégie, contenu et campagnes avec précision.`,
+        footer_services_title: `Services`,
+        footer_company_title: `Navigation`,
+        footer_newsletter_title: `Le Cercle Iconique`,
+        footer_newsletter_desc: `Conseils marketing chaque mois — du concret, sans superflu.`,
+        footer_newsletter_label: `Adresse e-mail`,
+        footer_newsletter_placeholder: `vous@marque.com`,
+        footer_newsletter_submit_aria: `S'abonner`,
+        footer_phone_aria: `WhatsApp`,
+        footer_copyright: `© 2026 Iconique Digital Marketing. Tous droits réservés.`,
+        footer_privacy: `Confidentialité`,
+        footer_terms: `Conditions`,
+      },
+
+      en: {
+        announcement: `Transform your online presence with Iconique — strategy, creativity and performance`,
+        nav_services: `Services`,
+        nav_process: `Our DNA`,
+        nav_work: `Our Work`,
+        nav_testimonials: `Reviews`,
+        nav_contact: `Contact`,
+        nav_cta: `Let's Talk`,
+
+        hero_badge: `Creative Studio &amp; Brand House`,
+        hero_h1: `Before marketing, <span class="block italic font-medium" style="font-variation-settings: 'SOFT' 60;">we are creators.</span>`,
+        hero_paragraph: `Iconique Digital is a creative house: strategy, brand identity, content and production — crafted with the rigor of an agency and the sensibility of a creative studio.`,
+        hero_cta_primary: `Start Your Project`,
+        hero_cta_secondary: `See Our Work`,
+        hero_pillar_1_title: `Strategy`,
+        hero_pillar_1_sub: `Tailor-made`,
+        hero_pillar_2_title: `Creativity`,
+        hero_pillar_2_sub: `&amp; Innovation`,
+        hero_pillar_3_title: `Performance`,
+        hero_pillar_3_sub: `Measurable`,
+        hero_image_alt: `Iconique creative atelier — a vintage, editorial universe`,
+        hero_review: `"The team understood our vision and turned our identity into a strong brand image." — Tanya Beia, Zurijets`,
+        emblem_alt: `Iconique emblem`,
+
+        marquee_track: `
+        <span>Digital Strategy &amp; Branding</span><span class="sparkle">✦</span>
+        <span>Content Creation</span><span class="sparkle">✦</span>
+        <span>Community Management &amp; Advertising</span><span class="sparkle">✦</span>
+        <span>Tailor-Made Strategy</span><span class="sparkle">✦</span>
+        <span>Creativity &amp; Innovation</span><span class="sparkle">✦</span>
+        <span>Performance &amp; Results</span><span class="sparkle">✦</span>
+        <span>Collaboration &amp; Commitment</span><span class="sparkle">✦</span>`,
+
+        trust_label: `Trusted by brands becoming iconic`,
+
+        services_eyebrow: `Our Crafts`,
+        services_heading: `Tailor-made solutions, crafted like creations.`,
+        services_subheading: `At Iconique, every project is approached with the rigor of an agency and the eye of a creative studio — strategy, content and identity in service of your image.`,
+        service_1_title: `Digital Strategy &amp; Branding`,
+        service_1_desc: `Tailor-made strategies to maximize your impact: positioning, brand identity and action plans built around your goals.`,
+        service_1_image_alt: `Vintage camera — symbol of our strategic and creative approach`,
+        service_2_title: `Content Creation`,
+        service_2_desc: `Visuals, videos and messaging that capture your audience and strengthen your image — content designed to make an impression.`,
+        service_2_image_alt: `Retro studio microphone — symbol of our content production`,
+        service_3_title: `Community Management &amp; Online Advertising`,
+        service_3_desc: `Social media management and high-performing ad campaigns, for measurable and lasting growth.`,
+        service_3_image_alt: `Retro projector — symbol of our approach to digital advertising`,
+
+        vision_eyebrow: `Our Vision`,
+        vision_heading: `Our vision,<br> your success.`,
+        vision_lead: `Empowering businesses to shine in an ever-evolving digital world.`,
+        vision_card_1: `Strategy, innovation and impact guide everything we do.`,
+        vision_card_2: `We turn every project into a measurable, lasting success.`,
+        vision_closing: `Iconique is the result of a journey dedicated to marketing and effectiveness.`,
+
+        adn_eyebrow: `Our Identity`,
+        adn_heading: `The Iconique DNA.`,
+        adn_1_title: `Tailor-Made Strategy`,
+        adn_1_desc: `Every brand is unique — we build strategies designed around your goals.`,
+        adn_2_title: `Creativity &amp; Innovation`,
+        adn_2_desc: `Impactful content that captivates your audience and strengthens your image.`,
+        adn_3_title: `Performance &amp; Results`,
+        adn_3_desc: `No empty promises — we focus on measurable, effective actions.`,
+        adn_4_title: `Collaboration &amp; Commitment`,
+        adn_4_desc: `Your success is our priority — together, we move toward digital excellence.`,
+
+        work_eyebrow: `Portfolio`,
+        work_heading: `Our work.`,
+        work_subheading: `From our own identity to that of our clients, every project is approached with the same creative rigor and attention to detail.`,
+        work_cta: `Let's discuss your project`,
+        work_1_desc: `Brand identity &amp; art direction`,
+        work_2_desc: `Luxury Private Concierge`,
+        work_3_desc: `Holding &amp; Investment`,
+
+        testimonial_eyebrow: `Client Words`,
+        testimonial_heading: `What they say.`,
+        testimonial_1_quote: `Working with Iconique Digital Marketing was an extremely satisfying experience for Zurijets. From the very start, the team understood our vision and translated our identity into a strong, distinctive brand image. The logo and branding they created perfectly reflect the elegance and prestige we wanted to convey.`,
+        testimonial_1_role: `Managing Director, Zurijets`,
+        testimonial_2_quote: `Iconique approached our image with a sensitivity we hadn't found with other agencies. Every proposal reflected a genuine understanding of our world, far from standardized approaches.`,
+        testimonial_2_role: `Luxury Private Concierge`,
+        testimonial_3_quote: `The work done with Iconique brought real consistency to our visual identity. Our communication materials now reflect the image we wanted to convey.`,
+        testimonial_3_role: `Holding &amp; Investment`,
+        testimonial_4_quote: `Thanks to Iconique, our social media presence has taken off. The content created is always true to our identity, and our community has never been so engaged.`,
+        testimonial_4_role: `Founder, Bantu Beauty`,
+        testimonial_5_quote: `A responsive, creative team that really listens. Iconique turned our vision into a clear, effective digital strategy, with results visible from the very first weeks.`,
+        testimonial_5_role: `Marketing Director, Atlantic Trading`,
+
+        cta_eyebrow: `Let's Talk`,
+        cta_heading: `Ready to become<br><span class="italic font-medium" style="font-variation-settings: 'SOFT' 60;">Iconique?</span>`,
+        cta_paragraph: `Fill in the form and our team will get back to you shortly to talk about your project — no commitment, just a real conversation about your brand and where it could go.`,
+        cta_btn_primary: `Email Us`,
+        cta_btn_secondary: `Explore Our Services`,
+
+        form_heading: `Let's talk about your project`,
+        form_firstname_label: `First name`,
+        form_lastname_label: `Last name`,
+        form_company_label: `Company`,
+        form_email_label: `Email address`,
+        form_phone_label: `Phone number`,
+        form_project_type_label: `Project type`,
+        form_project_type_placeholder: `Select an option`,
+        form_project_type_branding: `Branding`,
+        form_project_type_content: `Content creation`,
+        form_project_type_social: `Social media management`,
+        form_project_type_ads: `Digital advertising`,
+        form_project_type_website: `Website`,
+        form_project_type_other: `Other`,
+        form_message_label: `Tell us about your project`,
+        form_submit: `Send my request`,
+        form_disclaimer: `Clicking "Send" will open your email app with a pre-filled message to our team.`,
+
+        footer_about: `A digital marketing maison shaping memorable brands — strategy, content and campaigns with precision.`,
+        footer_services_title: `Services`,
+        footer_company_title: `Navigation`,
+        footer_newsletter_title: `The Inner Circle`,
+        footer_newsletter_desc: `Monthly marketing insights — no fluff, just what works.`,
+        footer_newsletter_label: `Email address`,
+        footer_newsletter_placeholder: `you@brand.com`,
+        footer_newsletter_submit_aria: `Subscribe`,
+        footer_phone_aria: `WhatsApp`,
+        footer_copyright: `© 2026 Iconique Digital Marketing. All rights reserved.`,
+        footer_privacy: `Privacy`,
+        footer_terms: `Terms`,
+      },
+    };
+
+    function applyLanguage(lang) {
+      document.documentElement.lang = lang;
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        const value = translations[lang][key];
+        if (value !== undefined) el.innerHTML = value;
+      });
+
+      document.querySelectorAll('[data-i18n-attr]').forEach(el => {
+        el.getAttribute('data-i18n-attr').split(';').forEach(pair => {
+          const [attr, key] = pair.split(':').map(s => s.trim());
+          const value = translations[lang][key];
+          if (attr && value !== undefined) el.setAttribute(attr, value);
+        });
+      });
+
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.lang === lang);
+      });
+
+      localStorage.setItem('iconique-lang', lang);
+    }
+
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.addEventListener('click', () => applyLanguage(btn.dataset.lang));
+    });
+
+    applyLanguage(localStorage.getItem('iconique-lang') || 'fr');
+  </script>
+
+</body>
+</html>
