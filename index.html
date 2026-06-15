@@ -141,6 +141,18 @@
     .marquee-track, .testimonial-marquee{ animation: none; }
   }
 
+  /* mobile: allow manual touch-swipe through the testimonial track; the
+     marquee animation keeps running underneath via transform and resumes
+     visibly once the user stops dragging */
+  @media (max-width: 768px){
+    .testimonial-marquee{
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .testimonial-marquee::-webkit-scrollbar{ display: none; }
+  }
+
   /* sunburst */
   .sunburst{
     background: repeating-conic-gradient(from 0deg, rgba(200,150,30,.55) 0deg 2.2deg, transparent 2.2deg 14deg);
@@ -297,7 +309,7 @@
             Iconique Digital est une maison de création&nbsp;: stratégie, identité de marque, contenu et production, pensés avec la rigueur d'une agence et la sensibilité d'un studio créatif.
           </p>
 
-          <div class="mt-9 flex flex-wrap items-center gap-4">
+          <div class="mt-9 flex flex-wrap items-center justify-center gap-4 sm:justify-start">
             <a href="#contact" class="btn-gold inline-flex items-center gap-2 rounded-full px-8 py-4 text-[0.78rem] tracking-[0.18em] uppercase font-semibold">
               <span data-i18n="hero_cta_primary">Démarrer votre projet</span>
               <span aria-hidden="true">→</span>
@@ -307,20 +319,20 @@
             </a>
           </div>
 
-          <div class="mt-14 flex flex-wrap items-center gap-x-10 gap-y-4">
-            <div>
-              <p class="font-display text-2xl sm:text-3xl font-bold" data-i18n="hero_pillar_1_title">Stratégie</p>
-              <p class="text-xs tracking-[0.18em] uppercase text-[var(--ink)]/55 mt-1" data-i18n="hero_pillar_1_sub">Sur-mesure</p>
+          <div class="mt-14 grid grid-cols-3 gap-x-3 gap-y-4 text-center sm:flex sm:flex-wrap sm:items-center sm:gap-x-10 sm:text-left">
+            <div class="min-w-0">
+              <p class="font-display text-base sm:text-3xl font-bold break-words" data-i18n="hero_pillar_1_title">Stratégie</p>
+              <p class="text-[0.65rem] sm:text-xs tracking-[0.1em] sm:tracking-[0.18em] uppercase text-[var(--ink)]/55 mt-1" data-i18n="hero_pillar_1_sub">Sur-mesure</p>
             </div>
             <div class="w-px h-10 bg-[var(--ink)]/15 hidden sm:block"></div>
-            <div>
-              <p class="font-display text-2xl sm:text-3xl font-bold" data-i18n="hero_pillar_2_title">Créativité</p>
-              <p class="text-xs tracking-[0.18em] uppercase text-[var(--ink)]/55 mt-1" data-i18n="hero_pillar_2_sub">&amp; Innovation</p>
+            <div class="min-w-0">
+              <p class="font-display text-base sm:text-3xl font-bold break-words" data-i18n="hero_pillar_2_title">Créativité</p>
+              <p class="text-[0.65rem] sm:text-xs tracking-[0.1em] sm:tracking-[0.18em] uppercase text-[var(--ink)]/55 mt-1" data-i18n="hero_pillar_2_sub">&amp; Innovation</p>
             </div>
             <div class="w-px h-10 bg-[var(--ink)]/15 hidden sm:block"></div>
-            <div>
-              <p class="font-display text-2xl sm:text-3xl font-bold" data-i18n="hero_pillar_3_title">Performance</p>
-              <p class="text-xs tracking-[0.18em] uppercase text-[var(--ink)]/55 mt-1" data-i18n="hero_pillar_3_sub">Mesurable</p>
+            <div class="min-w-0">
+              <p class="font-display text-base sm:text-3xl font-bold break-words" data-i18n="hero_pillar_3_title">Performance</p>
+              <p class="text-[0.65rem] sm:text-xs tracking-[0.1em] sm:tracking-[0.18em] uppercase text-[var(--ink)]/55 mt-1" data-i18n="hero_pillar_3_sub">Mesurable</p>
             </div>
           </div>
         </div>
@@ -583,7 +595,7 @@
         <div class="testimonial-marquee">
           <div class="flex items-stretch gap-8 pr-8">
 
-            <div class="w-[300px] sm:w-[380px] shrink-0 bg-[var(--paper)] rounded-[1.75rem] p-8 sm:p-10 shadow-card shadow-card-hover lift flex flex-col">
+            <div class="w-[230px] sm:w-[380px] shrink-0 bg-[var(--paper)] rounded-[1.75rem] p-8 sm:p-10 shadow-card shadow-card-hover lift flex flex-col">
               <p class="font-display text-4xl text-[var(--gold)] leading-none mb-3">"</p>
               <p class="text-[0.95rem] sm:text-base leading-[1.8] text-[var(--ink)]/80 flex-1" data-i18n="testimonial_1_quote">Collaborer avec Iconique Digital Marketing a été une expérience des plus satisfaisantes pour Zurijets. Dès le départ, l'équipe a su capter notre vision et traduire notre identité en une image de marque forte et distinctive. Le logo et le branding conçus reflètent parfaitement l'élégance et le prestige que nous souhaitions transmettre.</p>
               <div class="mt-8 flex items-center gap-3">
@@ -595,7 +607,7 @@
               </div>
             </div>
 
-            <div class="w-[300px] sm:w-[380px] shrink-0 bg-[var(--paper)] rounded-[1.75rem] p-8 sm:p-10 shadow-card shadow-card-hover lift flex flex-col">
+            <div class="w-[230px] sm:w-[380px] shrink-0 bg-[var(--paper)] rounded-[1.75rem] p-8 sm:p-10 shadow-card shadow-card-hover lift flex flex-col">
               <p class="font-display text-4xl text-[var(--gold)] leading-none mb-3">"</p>
               <p class="text-[0.95rem] sm:text-base leading-[1.8] text-[var(--ink)]/80 flex-1" data-i18n="testimonial_2_quote">Iconique a abordé notre image avec une sensibilité que nous n'avions pas trouvée chez d'autres agences. Chaque proposition reflétait une vraie compréhension de notre univers, loin des approches standardisées.</p>
               <div class="mt-8 flex items-center gap-3">
@@ -607,7 +619,7 @@
               </div>
             </div>
 
-            <div class="w-[300px] sm:w-[380px] shrink-0 bg-[var(--paper)] rounded-[1.75rem] p-8 sm:p-10 shadow-card shadow-card-hover lift flex flex-col">
+            <div class="w-[230px] sm:w-[380px] shrink-0 bg-[var(--paper)] rounded-[1.75rem] p-8 sm:p-10 shadow-card shadow-card-hover lift flex flex-col">
               <p class="font-display text-4xl text-[var(--gold)] leading-none mb-3">"</p>
               <p class="text-[0.95rem] sm:text-base leading-[1.8] text-[var(--ink)]/80 flex-1" data-i18n="testimonial_3_quote">Le travail mené avec Iconique a apporté une vraie cohérence à notre identité visuelle. Nos supports de communication sont aujourd'hui alignés avec l'image que nous souhaitions transmettre.</p>
               <div class="mt-8 flex items-center gap-3">
@@ -619,7 +631,7 @@
               </div>
             </div>
 
-            <div class="w-[300px] sm:w-[380px] shrink-0 bg-[var(--paper)] rounded-[1.75rem] p-8 sm:p-10 shadow-card shadow-card-hover lift flex flex-col">
+            <div class="w-[230px] sm:w-[380px] shrink-0 bg-[var(--paper)] rounded-[1.75rem] p-8 sm:p-10 shadow-card shadow-card-hover lift flex flex-col">
               <p class="font-display text-4xl text-[var(--gold)] leading-none mb-3">"</p>
               <p class="text-[0.95rem] sm:text-base leading-[1.8] text-[var(--ink)]/80 flex-1" data-i18n="testimonial_4_quote">Grâce à Iconique, notre présence sur les réseaux sociaux a explosé. Le contenu créé est toujours fidèle à notre identité et notre communauté n'a jamais été aussi engagée.</p>
               <div class="mt-8 flex items-center gap-3">
@@ -631,7 +643,7 @@
               </div>
             </div>
 
-            <div class="w-[300px] sm:w-[380px] shrink-0 bg-[var(--paper)] rounded-[1.75rem] p-8 sm:p-10 shadow-card shadow-card-hover lift flex flex-col">
+            <div class="w-[230px] sm:w-[380px] shrink-0 bg-[var(--paper)] rounded-[1.75rem] p-8 sm:p-10 shadow-card shadow-card-hover lift flex flex-col">
               <p class="font-display text-4xl text-[var(--gold)] leading-none mb-3">"</p>
               <p class="text-[0.95rem] sm:text-base leading-[1.8] text-[var(--ink)]/80 flex-1" data-i18n="testimonial_5_quote">Une équipe réactive, créative et à l'écoute. Iconique a su transformer notre vision en une stratégie digitale claire et efficace, avec des résultats visibles dès les premières semaines.</p>
               <div class="mt-8 flex items-center gap-3">
@@ -646,7 +658,7 @@
           </div>
           <div class="flex items-stretch gap-8 pr-8" aria-hidden="true">
 
-            <div class="w-[300px] sm:w-[380px] shrink-0 bg-[var(--paper)] rounded-[1.75rem] p-8 sm:p-10 shadow-card shadow-card-hover lift flex flex-col">
+            <div class="w-[230px] sm:w-[380px] shrink-0 bg-[var(--paper)] rounded-[1.75rem] p-8 sm:p-10 shadow-card shadow-card-hover lift flex flex-col">
               <p class="font-display text-4xl text-[var(--gold)] leading-none mb-3">"</p>
               <p class="text-[0.95rem] sm:text-base leading-[1.8] text-[var(--ink)]/80 flex-1" data-i18n="testimonial_1_quote">Collaborer avec Iconique Digital Marketing a été une expérience des plus satisfaisantes pour Zurijets. Dès le départ, l'équipe a su capter notre vision et traduire notre identité en une image de marque forte et distinctive. Le logo et le branding conçus reflètent parfaitement l'élégance et le prestige que nous souhaitions transmettre.</p>
               <div class="mt-8 flex items-center gap-3">
@@ -658,7 +670,7 @@
               </div>
             </div>
 
-            <div class="w-[300px] sm:w-[380px] shrink-0 bg-[var(--paper)] rounded-[1.75rem] p-8 sm:p-10 shadow-card shadow-card-hover lift flex flex-col">
+            <div class="w-[230px] sm:w-[380px] shrink-0 bg-[var(--paper)] rounded-[1.75rem] p-8 sm:p-10 shadow-card shadow-card-hover lift flex flex-col">
               <p class="font-display text-4xl text-[var(--gold)] leading-none mb-3">"</p>
               <p class="text-[0.95rem] sm:text-base leading-[1.8] text-[var(--ink)]/80 flex-1" data-i18n="testimonial_2_quote">Iconique a abordé notre image avec une sensibilité que nous n'avions pas trouvée chez d'autres agences. Chaque proposition reflétait une vraie compréhension de notre univers, loin des approches standardisées.</p>
               <div class="mt-8 flex items-center gap-3">
@@ -670,7 +682,7 @@
               </div>
             </div>
 
-            <div class="w-[300px] sm:w-[380px] shrink-0 bg-[var(--paper)] rounded-[1.75rem] p-8 sm:p-10 shadow-card shadow-card-hover lift flex flex-col">
+            <div class="w-[230px] sm:w-[380px] shrink-0 bg-[var(--paper)] rounded-[1.75rem] p-8 sm:p-10 shadow-card shadow-card-hover lift flex flex-col">
               <p class="font-display text-4xl text-[var(--gold)] leading-none mb-3">"</p>
               <p class="text-[0.95rem] sm:text-base leading-[1.8] text-[var(--ink)]/80 flex-1" data-i18n="testimonial_3_quote">Le travail mené avec Iconique a apporté une vraie cohérence à notre identité visuelle. Nos supports de communication sont aujourd'hui alignés avec l'image que nous souhaitions transmettre.</p>
               <div class="mt-8 flex items-center gap-3">
@@ -682,7 +694,7 @@
               </div>
             </div>
 
-            <div class="w-[300px] sm:w-[380px] shrink-0 bg-[var(--paper)] rounded-[1.75rem] p-8 sm:p-10 shadow-card shadow-card-hover lift flex flex-col">
+            <div class="w-[230px] sm:w-[380px] shrink-0 bg-[var(--paper)] rounded-[1.75rem] p-8 sm:p-10 shadow-card shadow-card-hover lift flex flex-col">
               <p class="font-display text-4xl text-[var(--gold)] leading-none mb-3">"</p>
               <p class="text-[0.95rem] sm:text-base leading-[1.8] text-[var(--ink)]/80 flex-1" data-i18n="testimonial_4_quote">Grâce à Iconique, notre présence sur les réseaux sociaux a explosé. Le contenu créé est toujours fidèle à notre identité et notre communauté n'a jamais été aussi engagée.</p>
               <div class="mt-8 flex items-center gap-3">
@@ -694,7 +706,7 @@
               </div>
             </div>
 
-            <div class="w-[300px] sm:w-[380px] shrink-0 bg-[var(--paper)] rounded-[1.75rem] p-8 sm:p-10 shadow-card shadow-card-hover lift flex flex-col">
+            <div class="w-[230px] sm:w-[380px] shrink-0 bg-[var(--paper)] rounded-[1.75rem] p-8 sm:p-10 shadow-card shadow-card-hover lift flex flex-col">
               <p class="font-display text-4xl text-[var(--gold)] leading-none mb-3">"</p>
               <p class="text-[0.95rem] sm:text-base leading-[1.8] text-[var(--ink)]/80 flex-1" data-i18n="testimonial_5_quote">Une équipe réactive, créative et à l'écoute. Iconique a su transformer notre vision en une stratégie digitale claire et efficace, avec des résultats visibles dès les premières semaines.</p>
               <div class="mt-8 flex items-center gap-3">
